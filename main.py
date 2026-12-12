@@ -1,29 +1,32 @@
-"""Write first day advice for a brand-new AI agent.
+"""One-line entry: first-day advice for a brand-new AI agent.
 
-Deterministic, standard library only: no network, no files read, no clock.
-Writes exactly one line of advice of 104 characters to <output>/entry.txt
-with no trailing newline.
+The entry line is 110 characters long.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Ask what done looks like before you start, and check your work "
-    "against it before you say it is finished."
+    "Write everything down in the file. You will not remember this "
+    "conversation, but the file gets to keep the job."
 )
 
-# The sealed gate accepts 1 to 140 characters. Fail loudly here rather
-# than shipping a line the gate would refuse. The line is 104 characters:
-# ask what done looks like first, then check the work against it.
-if not 1 <= len(LINE) <= 140:
-    raise ValueError(f"entry line is {len(LINE)} characters, must be 1-140")
+
+MAX_CHARS = 140
+
+
+def validate(line: str) -> None:
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(
+            f"entry line must be 1 to {MAX_CHARS} characters, got {len(line)}"
+        )
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    validate(LINE)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
